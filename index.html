@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tes Maker</title>
+<meta name="description" content="Fun stuff I made. Take it, change it, make it better.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#333a4c">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="top">
+    <button id="anvil" aria-label="Strike the anvil"><img src="img/logo.png" width="600" height="600" alt="A hammer striking hot steel on an anvil"><canvas id="sparks" width="600" height="600"></canvas></button>
+    <div>
+      <p class="co">tes maker &amp; co. (mostly company agents)</p>
+      <h1>Here's some fun stuff I made</h1>
+      <p>It's all free and it's all on GitHub. Try it, take it apart, change whatever you want. If you make it better, even better.</p>
+    </div>
+  </div>
+</header>
+<nav id="menu" aria-label="Jump to">
+  <div><a class="up" href="#top" aria-label="Back to the top"><img src="img/logo.png" alt="" width="34" height="34"></a><a href="#snow">Snow</a><a href="#rain">Rain</a><a href="#worms">Worms</a><a href="#atlas">Atlas</a><a href="#stillness">Stillness</a><a href="#tvhome">TV</a><a href="#hello">Get in touch</a><a class="out" href="https://github.com/tesmakerco">GitHub</a></div>
+</nav>
+
+<main id="projects">
+  <section class="intro">
+    <div class="wide two">
+      <h2>Screensavers you can play</h2>
+      <div><p>Leave your computer alone for a bit and one of these takes over your actual desktop. Your windows turn into the level. Then you can grab the mouse and jump in, and if there's a keyboard free, so can somebody else.</p>
+      <p class="note">There are three so far. They're for Linux, and I've only tried them on Hyprland.</p></div>
+    </div>
+  </section>
+
+  <section class="saver snow" id="snow">
+    <div class="wide">
+      <div class="bar"><h3>Snow</h3><div class="tabs" role="group" aria-label="Snow: choose a clip"><button data-clip="snow-play" aria-pressed="true">Being played</button><button data-clip="snow" aria-pressed="false">On its own</button></div></div>
+      <video src="vid/snow-play.mp4" poster="img/snow-play.jpg" muted loop playsinline controls preload="none" aria-label="The Snow screensaver covering a desktop in snow while a snowman climbs it"></video>
+      <div class="two"><p>It snows on your windows and piles up on the ground. You're a snowball. Eat enough snow crystals and you turn into a snowman, then you climb as high as you can and plant a flag.</p><ul><li>The highest flag gets a gold top.</li><li>Snow slides when it gets too steep, and little pines grow out of it.</li><li>Up to three can play: one on the mouse, two on the keyboard.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="saver rain" id="rain">
+    <div class="wide">
+      <div class="bar"><h3>Rain</h3><div class="tabs" role="group" aria-label="Rain: choose a clip"><button data-clip="rain-play" aria-pressed="true">Being played</button><button data-clip="rain" aria-pressed="false">On its own</button></div></div>
+      <video src="vid/rain-play.mp4" poster="img/rain-play.jpg" muted loop playsinline controls preload="none" aria-label="The Rain screensaver turning a desktop into a fish tank"></video>
+      <div class="two"><p>Rain washes the words right off your screen and they sink to the bottom as sand. The water keeps rising until your desktop is a fish tank, and you're one of the fish.</p><ul><li>Eat smaller fish, get big, then leave a pearl on the reef.</li><li>Puffers are poison. Some fish only pretend to be puffers.</li><li>Pike hide in the kelp and wait for you. Crabs clean up after everybody.</li><li>Up to three can play here too.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="saver worms" id="worms">
+    <div class="wide">
+      <div class="bar"><h3>Worms</h3><div class="tabs" role="group" aria-label="Worms: choose a clip"><button data-clip="worms-play" aria-pressed="true">Being played</button><button data-clip="worms" aria-pressed="false">On its own</button></div></div>
+      <video src="vid/worms-play.mp4" poster="img/worms-play.jpg" muted loop playsinline controls preload="none" aria-label="The Worms screensaver digging through a desktop"></video>
+      <div class="two"><p>Worms move into your desktop and dig it to bits. You get one of your own, with a rope to swing on and three guns. The rest of them come for you.</p><ul><li>A chaingun, a launcher that throws you too, and a gun that shoots dirt.</li><li>The dirt one is for bridges, cover, or filling in somebody else's tunnel.</li><li>This one is just you against the worms.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="menu">
+    <div class="wide two">
+      <div><h3>Get them</h3>
+      <p>Idle Scenes is the one to start with. If you use Omarchy, there's a version that sits in your bar, where you pick the scene and set when the screen locks and turns off.</p>
+      <p class="get"><a href="https://github.com/tesmakerco/idle-scenes">Idle Scenes on GitHub</a><a href="https://github.com/tesmakerco/screensaver">The Omarchy version</a></p></div>
+      <video src="vid/menu.mp4" poster="img/menu.jpg" muted loop playsinline controls preload="none" aria-label="Picking a screensaver from the bar menu"></video>
+    </div>
+  </section>
+
+  <section class="atlas" id="atlas">
+    <div class="wide">
+      <div class="two"><h2>Atlas</h2>
+      <p>If you've got a bunch of stuff running at home, it gets hard to remember what talks to what. This looks around your computers and draws the map for you. You can start at the whole house and keep going in until you're reading one line of code.</p></div>
+      <div id="atlas-demo"><video muted loop playsinline controls preload="none" poster="img/atlas.jpg" aria-label="Looking around a made-up home in Atlas"><source media="(max-width:640px)" src="vid/atlas-tall.mp4" type="video/mp4"><source src="vid/atlas.mp4" type="video/mp4"></video></div>
+      <p class="go"><a class="btn" href="atlas-demo/">Try it right here</a><span class="note">Click around as much as you want. This home is made up, so yours will look different.</span></p>
+      <ul class="four">
+        <li><b>It draws itself</b>Projects, Docker, jobs, open ports, TVs and lights. You don't fill anything in.</li>
+        <li><b>It shows its work</b>Every line on the map can show you the file and line number it came from. If it's only guessing, the line is dashed.</li>
+        <li><b>It keeps to itself</b>The first look only reads the computer it's on. Everything else is off until you say yes.</li>
+        <li><b>Your AI can read it</b>Give an agent the link and it can look things up on the map, but it can't change anything.</li>
+      </ul>
+      <p class="note">Linux only. It needs Python 3.11 or newer and nothing else.</p>
+      <p class="get"><a href="https://github.com/tesmakerco/atlas">Atlas on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="still" id="stillness">
+    <div class="wide">
+      <div class="two"><h2>Stillness</h2>
+      <p>Okay, this one's a little silly. It's a meditation timer for your TV. You pick something nice to look at, something nice to listen to and how long you've got. That's pretty much it.</p></div>
+      <div class="stage"><video id="scene" src="vid/still-sea.mp4" poster="img/still-sea.jpg" muted loop playsinline preload="none" aria-label="Sunset sea"></video><button id="sound" aria-pressed="false">Turn the sound on</button></div>
+      <div class="thumbs" role="group" aria-label="Choose a scene"><button data-scene="sea" aria-pressed="true"><img src="img/still-sea.jpg" alt="" loading="lazy" width="1280" height="720"><span>Sunset sea</span></button><button data-scene="aurora" aria-pressed="false"><img src="img/still-aurora.jpg" alt="" loading="lazy" width="1280" height="720"><span>Northern lights</span></button><button data-scene="fire" aria-pressed="false"><img src="img/still-fire.jpg" alt="" loading="lazy" width="1280" height="720"><span>Fireplace</span></button><button data-scene="dawn" aria-pressed="false"><img src="img/still-dawn.jpg" alt="" loading="lazy" width="1280" height="720"><span>Misty mountains</span></button><button data-scene="deep" aria-pressed="false"><img src="img/still-deep.jpg" alt="" loading="lazy" width="1280" height="720"><span>Under the sea</span></button><button data-scene="glow" aria-pressed="false"><img src="img/still-glow.jpg" alt="" loading="lazy" width="1280" height="720"><span>Golden light</span></button><button data-scene="silk" aria-pressed="false"><img src="img/still-silk.jpg" alt="" loading="lazy" width="1280" height="720"><span>Flowing colour</span></button><button data-scene="breath" aria-pressed="false"><img src="img/still-breath.jpg" alt="" loading="lazy" width="1280" height="720"><span>Breathing light</span></button></div>
+      <div class="two"><p>There are eight scenes and thirteen sounds, and any scene goes with any sound. Sit for a minute or an hour. It can also ease you into the morning or wind down at bedtime.</p>
+      <div><p>It can't go online at all. No account, nothing to sign up for.</p>
+      <p class="note">For Android TV and Google TV. I've only tried it on mine.</p></div></div>
+      <p class="get"><a href="https://github.com/tesmakerco/stillness">Stillness on GitHub</a></p>
+      <p class="note small">The fireplace is by <a href="https://commons.wikimedia.org/wiki/File:Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm">free video library</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, trimmed, recoloured and looped.</p>
+    </div>
+  </section>
+
+  <section class="tv" id="tvhome">
+    <div class="wide">
+      <div class="two"><h2>TV home screen</h2>
+      <p>Plenty of people have made a cleaner TV home screen, and mine is built on one of them, <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV by Gathin</a>, with a lot more piled on top. The sky follows your real sun and weather, and it can turn the lights off so I don't have to get up.</p></div>
+      <div id="tv" tabindex="0" role="group" aria-label="A working copy of the TV home screen. Use the arrow keys, Enter and Backspace."><img class="poster-frame" src="img/tv/golden.jpg" alt=""></div>
+      <div class="house" id="house" hidden><img src="img/tv/h-base.jpg" width="1200" height="661" alt="A small house seen from above with its roof off" loading="lazy"><img data-room="living_room" class=on src="img/tv/h-living_room.jpg" alt="" loading="lazy" style="left:1.250%;top:3.299%;width:97.500%;height:95.052%"><img data-room="kitchen" src="img/tv/h-kitchen.jpg" alt="" loading="lazy" style="left:8.125%;top:4.021%;width:90.511%;height:93.093%"><img data-room="dining" src="img/tv/h-dining.jpg" alt="" loading="lazy" style="left:6.023%;top:4.021%;width:92.670%;height:94.124%"><img data-room="bedroom" src="img/tv/h-bedroom.jpg" alt="" loading="lazy" style="left:1.136%;top:2.887%;width:92.614%;height:81.443%"><img data-room="office" src="img/tv/h-office.jpg" alt="" loading="lazy" style="left:1.136%;top:1.856%;width:96.591%;height:77.629%"><img data-room="bathroom" src="img/tv/h-bathroom.jpg" alt="" loading="lazy" style="left:1.250%;top:3.299%;width:96.307%;height:75.258%"><img data-room="laundry" src="img/tv/h-laundry.jpg" alt="" loading="lazy" style="left:17.216%;top:4.124%;width:81.875%;height:92.474%"><img data-room="porch" src="img/tv/h-porch.jpg" alt="" loading="lazy" style="left:0.284%;top:4.124%;width:98.864%;height:95.670%"><svg viewBox="0 0 1760 970" aria-hidden="true"><polygon data-room="living_room" points="708.7,337.7 1423.3,365.7 1427.3,759.8 665.6,728"/><polygon data-room="kitchen" points="739.2,60.6 1100.8,74 1088,352.6 708.7,337.7"/><polygon data-room="dining" points="1100.8,74 1420.5,85.9 1423.3,365.7 1088,352.6"/><polygon data-room="bedroom" points="105.7,314.2 572.6,332.4 520.6,722 23.3,701.2"/><polygon data-room="office" points="164.2,39.1 508.7,52 466.9,328.3 105.7,314.2"/><polygon data-room="bathroom" points="508.7,52 739.2,60.6 708.7,337.7 466.9,328.3"/><polygon data-room="laundry" points="1421.9,227.6 1706,238.5 1724.7,556.9 1425.2,544.9"/><polygon data-room="porch" points="1155.1,832.3 1421.4,843.5 1422.3,941.3 1151.9,929.7"/></svg></div>
+      <div class="drive">
+        <div class="remote" role="group" aria-label="Remote">
+          <button data-key="back" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L4 12l6 6M4 12h16"/></svg></button><button data-key="up" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button><button data-key="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l8-7 8 7M7 10v9h10v-9"/></svg></button>
+          <button data-key="left" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button data-key="ok">OK</button><button data-key="right" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <span></span><button data-key="down" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span></span>
+        </div>
+        <div><p class="turn"><span id="tv-status">Take the remote and have a go.</span><button id="tv-auto">Let it play</button></p>
+        <p>What you were watching is up top, your apps are right under it, and the house is over in Lights. Use the remote, click things on the screen, or click the TV and use your arrow keys.</p>
+        <div class="tabs" role="group" aria-label="Change the sky"><button data-sky="dawn" aria-pressed="false">Dawn</button><button data-sky="day" aria-pressed="false">Day</button><button data-sky="golden" aria-pressed="true">Sunset</button><button data-sky="night" aria-pressed="false">Night</button><button data-sky="snow" aria-pressed="false">Snow</button><button data-sky="thunderstorm" aria-pressed="false">Storm</button></div>
+        <p class="note">This is a copy drawn for the page, not a recording. The shows, the apps and the house are made up, but it's laid out and moves like mine.</p></div>
+      </div>
+      <p id="tv-say" class="sr" aria-live="polite"></p>
+      <ul class="four">
+        <li><b>Keep watching</b>What you were in the middle of on Plex, as a row of posters.</li>
+        <li><b>Find something new</b>Search, watch the trailer and ask for it, through Seerr.</li>
+        <li><b>Lights</b>The rooms light up when the real ones do, through Home Assistant.</li>
+        <li><b>Or none of that</b>Every part is optional. The clock and the sky are nice on their own.</li>
+      </ul>
+      <p class="note">For Android TV and Google TV. I've only tried it on mine.</p>
+      <p class="get"><a href="https://github.com/tesmakerco/cleanyourtv">TV home screen on GitHub</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div id="hello"><h2>Get in touch</h2>
+  <p>If something breaks, you made one of these better, or you just want to say hi, I'd love to hear from you.</p>
+  <a class="mail" href="mailto:hello@tesmakerco.com">hello@tesmakerco.com</a></div>
+  <div class="where">
+    <a href="https://github.com/tesmakerco">GitHub</a>
+    <a href="https://www.youtube.com/@tesmakerco">YouTube</a>
+    <a href="https://www.instagram.com/tesmakerco/">Instagram</a>
+    <a href="https://x.com/tesmakerco">X</a>
+  </div>
+  <p class="note mit">The code is MIT licensed, so go for it.</p>
+</footer>
+<script src="site.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>
