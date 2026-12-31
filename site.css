@@ -36,7 +36,7 @@ ul{margin:0;padding:0;list-style:none}li{margin:0 0 10px}
 .intro{background:var(--cream);color:var(--deep)}.intro .note{color:#5a5548}
 .snow{background:#cfdfea;color:var(--deep)}.snow .tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--cream)}
 .rain{background:#12464a}.worms{background:#4f3049}.menu{background:var(--slate)}.menu .two{align-items:center}
-.saver li{padding-left:22px;position:relative}.saver li:before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--hot)}
+.saver li{padding-left:22px;position:relative}.saver li:before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;background:var(--hot)}.saver .lead{padding:0}.saver .lead:before{display:none}
 .atlas{background:#0d0f15}#atlas-demo{margin:8px 0 12px}#atlas-demo video{border:1px solid #3a4052}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;max-width:none}.btn{background:var(--hot);color:var(--deep);font-weight:700;font-size:18px;text-decoration:none;padding:12px 22px;border-radius:4px}.btn:hover{background:#ff9150}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:28px 0}.four li{margin:0;font-size:16px}.four b{display:block;font-size:18px;margin-bottom:4px}
