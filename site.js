@@ -39,9 +39,6 @@
     const tops = spots.map(s => s.getBoundingClientRect().top), end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     let n = tops.findLastIndex(t => t <= innerHeight * .4);
     if (end) n = tops.length - 1;
-    // The last two share the end of the page: show the one that was asked for.
-    const last = links.findIndex(a => a.hash === location.hash);
-    if (n >= tops.length - 2 && last >= tops.length - 2) n = last;
     bar.parentNode.classList.toggle('past', n >= 0);
     if (links[n] === here) return;
     here?.removeAttribute('aria-current'); here = links[n]; here?.setAttribute('aria-current', 'true');

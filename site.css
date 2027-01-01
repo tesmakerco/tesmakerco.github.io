@@ -14,7 +14,7 @@ video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
 .two,footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);align-items:start}
 footer{padding-inline:max(5vw,16px,(100vw - 1240px)/2);row-gap:clamp(24px,5vw,56px)}
 .hero{padding-block:16px}
-.top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px}.top>div{flex:1}.top p{margin:0;font-size:16px;color:var(--soft);max-width:38em}
+.top{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px}.top>div{flex:1}.top p{margin:0;font-size:16px;color:var(--soft);max-width:44em;text-wrap:balance}
 .top .co{font-size:13px;margin:0 0 3px}
 .play{flex:none;display:flex;align-items:center;gap:16px;text-decoration:none}.play video{width:200px;border:1px solid #ffffff26}.play b{display:block;font:400 26px/1 "Jersey 10",Figtree,sans-serif;margin-bottom:8px}.play .btn{display:inline-block;font-size:16px;padding:8px 16px;white-space:nowrap}.play:hover .btn{background:#ff9150}
 #menu{position:sticky;top:0;z-index:50;background:#1b1f2a;box-shadow:0 1px 0 #ffffff14}
@@ -34,7 +34,7 @@ ul{margin:0;padding:0;list-style:none}li{margin:0 0 10px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .tabs button,#sound{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:4px;background:none;color:inherit;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--cream);border-color:var(--cream);color:var(--deep)}
-.desk,.tvs{background:var(--cream);color:var(--deep)}.desk .two .note{color:#5a5548}.tvs{padding-block:clamp(28px,4vw,48px)}.tvs :is(h2,p){margin-bottom:0}
+.desk,.tvs{background:var(--cream);color:var(--deep)}.desk .two .note{color:#5a5548}.take{font-size:20px;font-weight:600}.tvs{padding-block:clamp(28px,4vw,48px)}.tvs :is(h2,p){margin-bottom:0}
 .snow{background:#cfdfea;color:var(--deep)}.snow .tabs button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:20px}
 .card{border-radius:8px;overflow:hidden;color:var(--cream);padding:0 clamp(16px,2vw,26px) 18px}.card.snow{color:var(--deep)}.card>:is(video,img){width:calc(100% + 2*clamp(16px,2vw,26px));max-width:none;margin:0 calc(-1*clamp(16px,2vw,26px)) 12px;border-radius:0}
