@@ -102,7 +102,7 @@
     <div class="wide">
       <div class="two"><h2>TV home screen</h2>
       <p>This is built on <a href="https://github.com/Gathin23/cleanyourtv">CleanYourTV by Gathin</a>, with some changes. The sky follows your real sun and weather, and it can turn the lights off so I don't have to get up.</p></div>
-      <div id="tv" tabindex="0" role="group" aria-label="A working copy of the TV home screen. Use the arrow keys, Enter and Backspace."><img class="poster-frame" src="img/tv/golden.jpg" alt=""></div>
+      <div id="tv" tabindex="0" role="group" aria-label="A working copy of the TV home screen. Use the arrow keys, Enter and Backspace."><img class="poster-frame" src="img/tv/sky.jpg" alt=""></div>
       <div class="house" id="house" hidden><img src="img/tv/h-base.jpg" width="1200" height="661" alt="A small house seen from above with its roof off" loading="lazy"><img data-room="living_room" class=on src="img/tv/h-living_room.jpg" alt="" loading="lazy" style="left:1.250%;top:3.299%;width:97.500%;height:95.052%"><img data-room="kitchen" src="img/tv/h-kitchen.jpg" alt="" loading="lazy" style="left:8.125%;top:4.021%;width:90.511%;height:93.093%"><img data-room="dining" src="img/tv/h-dining.jpg" alt="" loading="lazy" style="left:6.023%;top:4.021%;width:92.670%;height:94.124%"><img data-room="bedroom" src="img/tv/h-bedroom.jpg" alt="" loading="lazy" style="left:1.136%;top:2.887%;width:92.614%;height:81.443%"><img data-room="office" src="img/tv/h-office.jpg" alt="" loading="lazy" style="left:1.136%;top:1.856%;width:96.591%;height:77.629%"><img data-room="bathroom" src="img/tv/h-bathroom.jpg" alt="" loading="lazy" style="left:1.250%;top:3.299%;width:96.307%;height:75.258%"><img data-room="laundry" src="img/tv/h-laundry.jpg" alt="" loading="lazy" style="left:17.216%;top:4.124%;width:81.875%;height:92.474%"><img data-room="porch" src="img/tv/h-porch.jpg" alt="" loading="lazy" style="left:0.284%;top:4.124%;width:98.864%;height:95.670%"><svg viewBox="0 0 1760 970" aria-hidden="true"><polygon data-room="living_room" points="708.7,337.7 1423.3,365.7 1427.3,759.8 665.6,728"/><polygon data-room="kitchen" points="739.2,60.6 1100.8,74 1088,352.6 708.7,337.7"/><polygon data-room="dining" points="1100.8,74 1420.5,85.9 1423.3,365.7 1088,352.6"/><polygon data-room="bedroom" points="105.7,314.2 572.6,332.4 520.6,722 23.3,701.2"/><polygon data-room="office" points="164.2,39.1 508.7,52 466.9,328.3 105.7,314.2"/><polygon data-room="bathroom" points="508.7,52 739.2,60.6 708.7,337.7 466.9,328.3"/><polygon data-room="laundry" points="1421.9,227.6 1706,238.5 1724.7,556.9 1425.2,544.9"/><polygon data-room="porch" points="1155.1,832.3 1421.4,843.5 1422.3,941.3 1151.9,929.7"/></svg></div>
       <div class="drive">
         <div class="remote" role="group" aria-label="Remote">
@@ -112,7 +112,7 @@
         </div>
         <div><p class="turn"><span id="tv-status">Take the remote and have a go.</span><button id="tv-auto">Let it play</button></p>
         <p>Use the remote, click things on the screen, or click the TV and use your arrow keys.</p>
-        <div class="tabs" role="group" aria-label="Change the sky"><button data-sky="dawn" aria-pressed="false">Dawn</button><button data-sky="day" aria-pressed="false">Day</button><button data-sky="golden" aria-pressed="true">Sunset</button><button data-sky="night" aria-pressed="false">Night</button><button data-sky="snow" aria-pressed="false">Snow</button><button data-sky="thunderstorm" aria-pressed="false">Storm</button></div>
+        <div class="tabs" role="group" aria-label="Change the sky"><button data-sky="dawn" aria-pressed="false">Dawn</button><button data-sky="day" aria-pressed="true">Day</button><button data-sky="golden" aria-pressed="false">Sunset</button><button data-sky="windy" aria-pressed="false">Windy</button><button data-sky="night" aria-pressed="false">Night</button><button data-sky="snow" aria-pressed="false">Snow</button><button data-sky="thunderstorm" aria-pressed="false">Storm</button></div>
         <p class="note">This is a copy, not a recording. The shows, apps and house are made up, but it moves like mine.</p></div>
       </div>
       <p id="tv-say" class="sr" aria-live="polite"></p>
@@ -141,6 +141,7 @@
   <p class="note mit">The code is MIT licensed, so go for it.</p>
 </footer>
 <script src="site.js"></script>
+<script src="sky.js"></script>
 <script src="tv.js"></script>
 </body>
 </html>

@@ -24,10 +24,10 @@
   const APPS = [['Clips', 'play', '#c8372d'], ['Films', 'film', '#b9791a'], ['Racing', 'flag', '#24384f'], ['Music', 'note', '#7a3fb0'], ['Stillness', 'calm', '#a34f4a'], ['Cartoons', 'star', '#2465b8'], ['Photos', 'sun', '#25806a'], ['Games', 'pad', '#444c63']];
   const ROOMS = { living_room: ['Living room', 1046, 548], kitchen: ['Kitchen', 909, 206], dining: ['Dining', 1258, 225], bedroom: ['Bedroom', 305, 517], office: ['Office', 312, 183], bathroom: ['Bathroom', 606, 195], laundry: ['Laundry', 1570, 392], porch: ['Porch', 1287, 887] };
   const MOODS = [['Movie', ['living_room']], ['Cozy', ['living_room', 'dining', 'bedroom']], ['Goodnight', []], ['All on', Object.keys(ROOMS)]];
-  const SKIES = { dawn: 'Clear · 48°', day: 'Partly cloudy · 71°', golden: 'Partly cloudy · 64°', night: 'Clear · 52°', snow: 'Snow · 29°', thunderstorm: 'Thunderstorms · 58°' };
+  const SKIES = { dawn: 'Clear · 48°', day: 'Partly cloudy · 71°', golden: 'Partly cloudy · 64°', windy: 'Windy · 66°', night: 'Clear · 52°', snow: 'Snow · 29°', thunderstorm: 'Thunderstorms · 58°' };
 
   // ---- build ----
-  const ui = el('ui'), back = el('back drift'), front = el('front drift'), clock = el('glass-clock'), date = el('date'), fx = el('fx', '', 'canvas'), dim = el('dim');
+  const ui = el('ui'), back = el('back', '', 'canvas'), front = el('front', '', 'canvas'), clock = el('glass-clock'), date = el('date'), dim = el('dim');
   const chrome = el('chrome'), home = el('home'), disc = el('page discover'), lights = el('page lights'), app = el('app');
   const pills = ['Home', 'Discover', 'Lights'].map((n, i) => { const b = el('pill', n); b.onclick = () => { mine(); f = { z: 'tabs', i }; key('ok', 1); }; return b; });
   const mini = el('mini');
@@ -54,11 +54,11 @@
   const moodB = MOODS.map(([n], i) => { const b = el('pill', n); b.onclick = () => { mine(); f = { z: 'moods', i }; key('ok', 1); }; return b; });
   house.append(tag); house.hidden = false; moods.append(...moodB); lights.append(house, moods);
 
-  ui.append(back, clock, front, fx, dim, date, home, disc, lights, chrome, app);
+  ui.append(back, clock, front, dim, date, home, disc, lights, chrome, app);
   box.querySelector('.poster-frame')?.remove(); box.append(ui);
 
   // ---- state ----
-  let page = 0, f = { z: 'deck' }, at = 0, lastApp = 0, lastTab = 0, sky = 'golden', open = false, asked = new Set();
+  let page = 0, f = { z: 'deck' }, at = 0, lastApp = 0, lastTab = 0, sky = 'day', open = false, bare = false, asked = new Set();
   const say = document.getElementById('tv-say');
   const W = () => small.matches ? 520 : 960;
   const on = (e, c, v) => e.classList.toggle(c, !!v);
@@ -72,8 +72,8 @@
 
   function draw() {
     const sh = f.z === 'shelf';
-    [home, disc, lights].forEach((p, i) => on(p, 'on', i === page));
-    on(ui, 'away', page > 0); on(ui, 'low', sh);
+    [home, disc, lights].forEach((p, i) => on(p, 'on', i === page && !bare));
+    on(ui, 'away', page > 0 && !bare); on(ui, 'low', sh && !bare); on(ui, 'bare', bare); roll();
     pills.forEach((p, i) => { on(p, 'here', i === page); on(p, 'focus', f.z === 'tabs' && f.i === i); });
     posters.forEach((p, i) => { const [x, k, o] = slot(i - at); p.style.cssText = `--x:${x};--k:${k};opacity:${o};z-index:${i === at ? 20 : 19 - Math.abs(i - at)}`; on(p, 'focus', f.z === 'deck' && i === at); });
     const s = SHOWS[at];
@@ -102,9 +102,9 @@
   function launch(html, from, bg) {
     const a = ui.getBoundingClientRect(), b = from.getBoundingClientRect();
     app.style.transformOrigin = `${(b.x + b.width / 2 - a.x) / a.width * 100}% ${(b.y + b.height / 2 - a.y) / a.height * 100}%`;
-    app.style.background = bg; app.innerHTML = html + '<small class="hint">Press Back to come home</small>'; void app.offsetWidth; on(app, 'on', open = true);
+    app.style.background = bg; app.innerHTML = html + '<small class="hint">Press Back to come home</small>'; void app.offsetWidth; on(app, 'on', open = true); roll();
   }
-  const shut = () => on(app, 'on', open = false);
+  const shut = () => { on(app, 'on', open = false); roll(); };
   const ask = t => asked.has(t) ? asked.delete(t) : asked.add(t);
   const nearest = (k, dx, dy) => { // the closest room in that direction
     const [, x, y] = ROOMS[k]; let best, d = 1e9;
@@ -113,6 +113,7 @@
   };
 
   function key(k) {
+    clearTimeout(bareT); bare = false;
     const dx = k === 'right' ? 1 : k === 'left' ? -1 : 0, dy = k === 'down' ? 1 : k === 'up' ? -1 : 0, clamp = (v, n) => Math.max(0, Math.min(n - 1, v));
     if (open) { if (k === 'back' || k === 'home') shut(); if (k !== 'home') { draw(); return; } }
     if (k === 'home') { page = 0; f = { z: 'apps', i: lastApp = 0 }; }
@@ -146,52 +147,33 @@
 
   // ---- sky and clock ----
   const skies = [...document.querySelectorAll('[data-sky]')];
-  function setSky(n) {
-    sky = n; const cut = !['dawn', 'snow'].includes(n);
-    back.style.backgroundImage = `url(img/tv/${n}.jpg)`; front.style.backgroundImage = cut ? `url(img/tv/${n}.jpg)` : 'none';
-    front.style.maskImage = front.style.webkitMaskImage = cut ? `url(img/tv/m-${n}.png)` : 'none';
-    skies.forEach(b => b.setAttribute('aria-pressed', b.dataset.sky === n)); tick(); bits.length = 0; if (seen) weather();
+  const scene = TvSky(back, front, calm);
+  let seen = false, bareT = 0;
+  const roll = () => scene.run(seen && !open && (bare || page === 0)); // it holds still behind the other pages, as on the TV
+  function setSky(n) { sky = n; scene.set(n); skies.forEach(b => b.setAttribute('aria-pressed', b.dataset.sky === n)); tick(); }
+  function show(n) { // change the sky and clear the screen for a moment, so you can watch it
+    setSky(n); clearTimeout(bareT); if (calm) return;
+    shut(); bare = true; draw(); bareT = setTimeout(() => { bare = false; draw(); }, 7000);
   }
-  skies.forEach(b => b.addEventListener('click', () => { mine(); setSky(b.dataset.sky); }));
+  skies.forEach(b => b.addEventListener('click', () => { mine(); show(b.dataset.sky); }));
   function tick() {
     const d = new Date(), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M$/i, '');
     clock.textContent = mini.textContent = t; date.textContent = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) + '   ·   ' + SKIES[sky];
   }
   setInterval(tick, 5000);
 
-  // Snow, rain and lightning, only while the TV is on screen.
-  const g = fx.getContext('2d'), bits = []; let raf = 0, seen = false, flash = 0;
-  function weather() {
-    cancelAnimationFrame(raf); fx.width = 960; fx.height = 540; g.clearRect(0, 0, 960, 540);
-    const snow = sky === 'snow'; if (calm || !seen || !(snow || sky === 'thunderstorm')) return;
-    if (!bits.length) for (let i = 0; i < (snow ? 130 : 170); i++) bits.push({ x: Math.random() * 1000, y: Math.random() * 540, z: .4 + Math.random() * .6 });
-    let last = performance.now();
-    const step = now => {
-      const dt = Math.min(50, now - last) / 16.7; last = now; g.clearRect(0, 0, 960, 540);
-      if (!snow) { if (Math.random() < .003 * dt) flash = 1; if (flash > .02) { g.fillStyle = `rgba(225,215,255,${flash * .28})`; g.fillRect(0, 0, 960, 540); flash *= Math.pow(.9, dt); } }
-      g.fillStyle = '#fff'; g.strokeStyle = 'rgba(210,220,245,.42)'; g.lineWidth = 1.2; g.beginPath();
-      for (const b of bits) {
-        b.y += (snow ? 1.1 : 13) * b.z * dt; b.x += (snow ? Math.sin(b.y / 40 + b.z * 9) * .5 : -2 * b.z) * dt;
-        if (b.y > 545) { b.y = -8; b.x = Math.random() * 1000; }
-        if (snow) { g.globalAlpha = b.z * .9; g.fillRect(b.x, b.y, 3.2 * b.z, 3.2 * b.z); } else { g.moveTo(b.x, b.y); g.lineTo(b.x - 2, b.y + 14 * b.z); }
-      }
-      g.globalAlpha = 1; if (!snow) g.stroke(); raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-  }
-
   // ---- it plays by itself until somebody takes the remote ----
-  const TOUR = 'right right right down right right ok . back right right down right ok up up left up right ok down right ok . down back . up right right ok down ok right ok left down right right ok . sky:night home up . sky:snow right . . sky:thunderstorm left . . sky:golden left left left'.split(' ');
+  const TOUR = 'sky:day right right right down right right ok . back right right down right ok up up left up right ok down right ok . down back sky:windy up right right ok down ok right ok left down right right ok . home sky:night up right sky:snow right sky:thunderstorm left sky:golden left left'.split(' ');
   const status = document.getElementById('tv-status'), auto = document.getElementById('tv-auto');
   let step = 0, timer = 0, playing = !calm, idle = 0;
   const label = () => { auto.textContent = playing ? 'Pause' : 'Let it play'; status.textContent = playing ? "It's playing by itself. Take the remote whenever you want." : 'Your turn.'; };
   function next() {
     clearTimeout(timer); if (!playing || !seen || document.hidden) return;
     const s = TOUR[step++ % TOUR.length];
-    if (s.startsWith('sky:')) setSky(s.slice(4)); else if (s !== '.') { press(s); key(s); }
-    timer = setTimeout(next, s === '.' ? 1300 : s === 'ok' ? 1500 : s.startsWith('sky') ? 900 : 850);
+    if (s.startsWith('sky:')) show(s.slice(4)); else if (s !== '.') { press(s); key(s); }
+    timer = setTimeout(next, s === '.' ? 1300 : s === 'ok' ? 1500 : s.startsWith('sky') ? 4500 : 850);
   }
-  const reset = () => { shut(); page = 0; f = { z: 'deck' }; at = lastApp = step = 0; asked.clear(); draw(); };
+  const reset = () => { clearTimeout(bareT); bare = false; shut(); page = 0; f = { z: 'deck' }; at = lastApp = step = 0; asked.clear(); draw(); };
   const play = v => { playing = v; clearTimeout(timer); clearTimeout(idle); label(); if (v) { reset(); timer = setTimeout(next, 900); } };
   function mine() { if (playing) play(false); clearTimeout(idle); if (!calm) idle = setTimeout(() => { if (seen) play(true); }, 60000); }
   auto.addEventListener('click', () => { const v = !playing; play(v); });
@@ -209,6 +191,7 @@
 
   small.addEventListener('change', draw);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { clearTimeout(timer); timer = setTimeout(next, 600); } });
-  new IntersectionObserver(es => { seen = es[0].isIntersecting; on(ui, 'run', seen); weather(); clearTimeout(timer); if (seen) timer = setTimeout(next, 900); }, { threshold: .35 }).observe(box);
-  label(); setSky('golden'); draw();
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; roll(); clearTimeout(timer); if (seen) timer = setTimeout(next, 900); }, { threshold: .35 }).observe(box);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); scene.load(); } }, { rootMargin: '1200px' }).observe(box);
+  label(); setSky('day'); draw();
 }
