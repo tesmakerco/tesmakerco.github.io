@@ -17,8 +17,8 @@
 
   if (matchMedia('(max-width:640px)').matches) document.querySelector('#atlas-demo video')?.setAttribute('poster', 'img/atlas-tall.jpg');
 
-  // Screensavers: being played, or on their own.
-  all('.saver').forEach(s => { const bs = all('[data-clip]', s); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); swap(s.querySelector('video'), b.dataset.clip); })); });
+  // Vivariums: being played, or on their own.
+  all('.card').forEach(s => { const bs = all('[data-clip]', s); bs.forEach(b => b.addEventListener('click', () => { press(bs, b); swap(s.querySelector('video'), b.dataset.clip); })); });
 
   // Stillness: pick a scene. The sound stays off until somebody asks for it.
   const scene = document.getElementById('scene'), sound = document.getElementById('sound'), views = all('[data-scene]');
@@ -66,6 +66,13 @@
   }));
   addEventListener('scroll', () => { if (!due) due = requestAnimationFrame(mark); }, { passive: true });
   addEventListener('resize', mark); addEventListener('hashchange', mark); mark();
+
+  // The game's server naps when nobody is around. Wake it once per visit, after this page is done loading. If that fails, nobody needs to know.
+  const wake = () => {
+    try { if (sessionStorage.getItem('woke')) return; sessionStorage.setItem('woke', '1'); } catch { /* no storage: once per page is fine */ }
+    fetch('https://play.tesmakerco.com/healthz', { mode: 'no-cors', credentials: 'omit', cache: 'no-store', priority: 'low' }).catch(() => {});
+  };
+  if (document.readyState === 'complete') wake(); else addEventListener('load', wake, { once: true });
 
   // Strike the anvil: square sparks fly from where the hammer lands.
   const btn = document.getElementById('anvil'), c = document.getElementById('sparks'), g = c.getContext('2d');

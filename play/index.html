@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Waking up Wormiero</title>
+<link rel="icon" type="image/png" href="../img/icon.png">
+<style>
+@font-face { font-family: "Jersey 10"; src: url(../font/jersey-10-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(../font/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { color-scheme: dark; --deep: #1b1f2a; --cream: #f6eedf; --soft: #cfc8bb; --hot: #ff7a30; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--deep); color: var(--cream); font: 18px/1.5 Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow-x: hidden; }
+/* when the game is awake already, nobody gets to see any of this */
+main, canvas { animation: show .4s .9s backwards; }
+@keyframes show { from { opacity: 0; } }
+main { padding: clamp(12px, 7vh, 72px) 20px 4px; max-width: 680px; width: 100%; margin: 0 auto; text-align: center; flex: 1 0 auto; }
+h1 { font: 400 clamp(42px, 9vw, 68px)/.95 "Jersey 10", system-ui, sans-serif; margin: 0 0 14px; text-wrap: balance; }
+p { margin: 0 auto 12px; max-width: 32em; text-wrap: balance; }
+#now { color: var(--soft); min-height: 1.5em; }
+#stuck { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+#stuck[hidden] { display: none; }
+button, .b { font: inherit; font-weight: 700; padding: 11px 20px; border-radius: 8px; border: 0; background: var(--hot); color: var(--deep); cursor: pointer; text-decoration: none; }
+.b { background: #333a4c; color: var(--cream); }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+canvas { display: block; width: 100%; height: clamp(150px, 46vh, 420px); flex: none; }
+</style>
+</head>
+<body>
+<main>
+<h1 id="big">Sorry for the delay!</h1>
+<p id="why">We're saving pennies, so the game naps when nobody's playing.</p>
+<p id="now" role="status">Waking it up…</p>
+<div id="stuck" hidden><button id="again" type="button">Try again</button><a class="b" href="https://tesmakerco.com/">Back to Tes Maker</a></div>
+<noscript><p><a class="b" href="https://play.tesmakerco.com/wormiero/">Open the game</a></p></noscript>
+</main>
+<canvas id="c" aria-hidden="true"></canvas>
+<script src="wait.js"></script>
+</body>
+</html>

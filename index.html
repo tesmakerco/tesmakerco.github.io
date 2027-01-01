@@ -17,53 +17,67 @@
     <div>
       <p class="co">tes maker &amp; co. (co = agents)</p>
       <h1>Some stuff I made</h1>
-      <p>It's all on GitHub. Send your agents after it. If you make it better, even better.</p>
+      <p>Most of it's on GitHub. Send your agents after it. If you make it better, even better.</p>
     </div>
+    <a class="play" href="play/"><video src="vid/wormiero.mp4" poster="img/wormiero.jpg" muted loop playsinline preload="none" width="640" height="360" aria-hidden="true"></video><span><b>Wormiero</b><span class="btn">Play now</span></span></a>
   </div>
 </header>
 <nav id="menu" aria-label="Jump to">
-  <div><a class="up" href="#top" aria-label="Back to the top"><img src="img/logo.png" alt="" width="34" height="34"></a><a href="#snow">Snow</a><a href="#rain">Rain</a><a href="#worms">Worms</a><a href="#atlas">Atlas</a><a href="#stillness">Stillness</a><a href="#tvhome">TV</a><a href="#hello">Get in touch</a><a class="out" href="https://github.com/tesmakerco">GitHub</a></div>
+  <div><a class="up" href="#top" aria-label="Back to the top"><img src="img/logo.png" alt="" width="34" height="34"></a><a href="#desktoporama">Desktoporama</a><a href="#atlas">Atlas</a><a href="#radial-file">radial-file</a><a href="#for-your-tv">For your TV</a><a href="#support">Support me</a><a href="#hello">Get in touch</a><a class="out" href="https://github.com/tesmakerco">GitHub</a></div>
 </nav>
 
 <main id="projects">
-  <section class="intro">
-    <div class="wide two">
-      <h2>Interactive, playable screensavers</h2>
-      <div><p>The environment slowly takes over your screen until, ideally, it's unreadable, while you watch little creatures play around. Join in if you want.</p>
-      <p class="note">Three so far. Linux only, and I've only tried them on Hyprland.</p></div>
-    </div>
-  </section>
-
-  <section class="saver snow" id="snow">
+  <section class="desk" id="desktoporama">
     <div class="wide">
-      <div class="bar"><h3>Snow</h3><div class="tabs" role="group" aria-label="Snow: choose a clip"><button data-clip="snow-play" aria-pressed="true">Being played</button><button data-clip="snow" aria-pressed="false">On its own</button></div></div>
-      <video src="vid/snow-play.mp4" poster="img/snow-play.jpg" muted loop playsinline controls preload="none" aria-label="The Snow screensaver covering a desktop in snow while a snowman climbs it"></video>
-      <div class="two"><p>Start as a snowball, become king snowman.</p><ul><li class="lead">Up to three can play:</li><li>A/D + space</li><li>Arrows + enter</li><li>Mouse + click</li></ul></div>
-    </div>
-  </section>
-
-  <section class="saver rain" id="rain">
-    <div class="wide">
-      <div class="bar"><h3>Rain</h3><div class="tabs" role="group" aria-label="Rain: choose a clip"><button data-clip="rain-play" aria-pressed="true">Being played</button><button data-clip="rain" aria-pressed="false">On its own</button></div></div>
-      <video src="vid/rain-play.mp4" poster="img/rain-play.jpg" muted loop playsinline controls preload="none" aria-label="The Rain screensaver turning a desktop into a fish tank"></video>
-      <div class="two"><p>Rain washes the words off your screen and they sink to the bottom as sand. The water keeps rising until your desktop is a fish tank. Jump in as one of the fish.</p><ul><li>Eat smaller fish, get big. Don't eat the puffers.</li><li class="lead">Up to three can play:</li><li>WASD + space</li><li>Arrows + enter</li><li>Mouse + click</li></ul></div>
-    </div>
-  </section>
-
-  <section class="saver worms" id="worms">
-    <div class="wide">
-      <div class="bar"><h3>Worms</h3><div class="tabs" role="group" aria-label="Worms: choose a clip"><button data-clip="worms-play" aria-pressed="true">Being played</button><button data-clip="worms" aria-pressed="false">On its own</button></div></div>
-      <video src="vid/worms-play.mp4" poster="img/worms-play.jpg" muted loop playsinline controls preload="none" aria-label="The Worms screensaver digging through a desktop"></video>
-      <div class="two"><p>Worms dig your desktop to bits. You get one of your own, with a rope to swing on. The rest come for you.</p><ul><li>A and D to move, space to jump. Aim with the mouse, click to shoot.</li><li>Swappable weapons, just scroll. One shoots dirt.</li><li>Hold right click for the rope. Just you against the worms.</li></ul></div>
+      <div class="two"><h2>Desktoporama</h2>
+      <div><p>A library of vivariums. The environment slowly takes over your screen until, ideally, it's unreadable, while you watch little creatures play around. Join in if you want.</p>
+      <p class="note">A vivarium is a screensaver with something living in it. Four so far. Linux only, and I've only tried them on Hyprland.</p></div></div>
+      <div class="cards">
+        <article class="card snow" id="snow">
+          <video src="vid/snow-play.mp4" poster="img/snow-play.jpg" muted loop playsinline controls preload="none" aria-label="Snow covering a desktop while a snowman climbs it"></video>
+          <div class="bar"><h3>Snow</h3><div class="tabs" role="group" aria-label="Snow: choose a clip"><button data-clip="snow-play" aria-pressed="true">Being played</button><button data-clip="snow" aria-pressed="false">On its own</button></div></div>
+          <p>Start as a snowball, become king snowman.</p>
+          <p class="who">Up to three can play.</p>
+          <details><summary>How to play</summary><p>Grow into a snowman and plant your flag higher than anyone else.</p><dl><div><dt>Mouse</dt><dd>red cap. Point to roll, click to jump</dd></div><div><dt>A D, W, S</dt><dd>blue cap. Roll, jump, drop down</dd></div><div><dt>← →, ↑, ↓</dt><dd>green cap. Roll, jump, drop down</dd></div></dl><ul><li>Eat the big crystals. About eight make you a snowman.</li><li>A snowman eats anyone smaller. Keep away from bigger ones.</li><li>At full size you get a gold star and 12 seconds to climb. Your flag goes where you end up.</li><li>Jump again in the air to go higher or to break a fall. Falling too far breaks you.</li><li>Land on a head to knock crystals out of it.</li></ul></details>
+        </article>
+        <article class="card rain" id="rain">
+          <video src="vid/rain-play.mp4" poster="img/rain-play.jpg" muted loop playsinline controls preload="none" aria-label="Rain turning a desktop into a fish tank"></video>
+          <div class="bar"><h3>Rain</h3><div class="tabs" role="group" aria-label="Rain: choose a clip"><button data-clip="rain-play" aria-pressed="true">Being played</button><button data-clip="rain" aria-pressed="false">On its own</button></div></div>
+          <p>Rain washes the words off your screen until your desktop is a fish tank. Jump in as one of the fish.</p>
+          <p class="who">Up to three can play.</p>
+          <details><summary>How to play</summary><p>Fill the reef with your pearls.</p><dl><div><dt>Mouse</dt><dd>teal fish. Point to swim, click for a burst</dd></div><div><dt>W A S D</dt><dd>pink fish. Space for a burst</dd></div><div><dt>Arrows</dt><dd>green fish. Enter for a burst</dd></div></dl><ul><li>Eat smaller fish until the mark over you turns gold.</li><li>Then swim to the glowing shell in your colour to leave a pearl. You start small again.</li><li>Dots over fish: your colour is food, red can eat you, amber is poison.</li><li>The young that follow you are spare lives.</li><li>Pike hide in the weed and lunge.</li></ul></details>
+        </article>
+        <article class="card worms" id="worms">
+          <video src="vid/worms-play.mp4" poster="img/worms-play.jpg" muted loop playsinline controls preload="none" aria-label="Worms digging through a desktop"></video>
+          <div class="bar"><h3>Worms</h3><div class="tabs" role="group" aria-label="Worms: choose a clip"><button data-clip="worms-play" aria-pressed="true">Being played</button><button data-clip="worms" aria-pressed="false">On its own</button></div></div>
+          <p>Worms dig your desktop to bits. You get one of your own, with a rope to swing on. The rest come for you.</p>
+          <p class="who">Just you against the worms.</p>
+          <details><summary>How to play</summary><p>Beat the other worms. You have the red scarf.</p><dl><div><dt>A D</dt><dd>walk, or swing on the rope</dd></div><div><dt>W</dt><dd>jump, dig up, pull the rope in</dd></div><div><dt>S</dt><dd>dig to the pointer, let the rope out</dd></div><div><dt>Space</dt><dd>jump, or let go of the rope</dd></div><div><dt>E</dt><dd>dig to the pointer</dd></div><div><dt>Left button</dt><dd>shoot</dd></div><div><dt>Right button</dt><dd>hold for the rope</dd></div><div><dt>Wheel or Q</dt><dd>change guns</dd></div><div><dt>R</dt><dd>load</dd></div></dl><ul><li>Chaingun: a stream of small bullets.</li><li>M79: one round that blows up what it hits, and throws you too.</li><li>Dirt gun: puts earth back, for bridges and cover.</li><li>No mouse? Arrows walk and aim, X shoots, C is the rope.</li><li>Beaten, you dig yourself out again after a moment.</li></ul></details>
+        </article>
+        <article class="card ants" id="ants">
+          <video src="vid/ants-play.mp4" poster="img/ants-play.jpg" muted loop playsinline controls preload="none" aria-label="Ants carrying the words of a page off to their nest"></video>
+          <div class="bar"><h3>Ants <i>New</i></h3><div class="tabs" role="group" aria-label="Ants: choose a clip"><button data-clip="ants-play" aria-pressed="true">Being played</button><button data-clip="ants" aria-pressed="false">On its own</button></div></div>
+          <p>One ant finds your words and tells the others. They carry them home, piece by piece.</p>
+          <p class="who">Anybody with a mouse can bother them.</p>
+          <details><summary>How to play</summary><p>Nobody wins. Feed the ants, or bother them.</p><dl><div><dt>Click</dt><dd>drop a crumb</dd></div><div><dt>Right click</dt><dd>blow them away</dd></div></dl><ul><li>They go for crumbs before your words.</li><li>The nest grows with everything they bring home.</li></ul></details>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="menu">
     <div class="wide two">
-      <div><h3>Get them</h3>
-      <p>Start with Idle Scenes. If you use Omarchy, there's a version that sits in your bar.</p>
-      <p class="get"><a href="https://github.com/tesmakerco/idle-scenes">Idle Scenes on GitHub</a><a href="https://github.com/tesmakerco/screensaver">The Omarchy version</a></p></div>
-      <video src="vid/menu.mp4" poster="img/menu.jpg" muted loop playsinline controls preload="none" aria-label="Picking a screensaver from the bar menu"></video>
+      <div><h3>Make each one yours</h3>
+      <p>Every vivarium has its own settings. Make it a blizzard or a few flakes. Give the worms guns, or just let them dig.</p>
+      <h3>Make your own</h3>
+      <p>A vivarium is two files. Give your agent the guide and tell it your idea.</p>
+      <p class="go"><a class="btn" href="https://github.com/tesmakerco/desktoporama-omarchy/blob/main/vivariums/README.md">Read the guide</a></p></div>
+      <video src="vid/menu.mp4" poster="img/menu.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Opening Desktoporama, looking through the vivariums and turning Snow into a blizzard"></video>
+    </div>
+    <div class="wide getit"><h3>Get it</h3>
+      <p>Desktoporama is an app for Linux, with its own window. It has Snow, Rain and Worms.</p>
+      <p class="get"><a href="https://github.com/tesmakerco/desktoporama">Desktoporama on GitHub</a></p>
+      <p>On Omarchy? There's <a href="https://github.com/tesmakerco/desktoporama-omarchy">an add-on for your bar</a> instead. So far it's the only one with Ants, the settings and making your own.</p>
     </div>
   </section>
 
@@ -84,6 +98,22 @@
     </div>
   </section>
 
+  <section class="saver radial" id="radial-file">
+    <div class="wide">
+      <div class="two"><h2>radial-file</h2>
+      <p>A radial file explorer. Your folders are bubbles, floating over whatever you were doing.</p></div>
+      <video src="vid/radial-file.mp4" poster="img/radial-file.jpg" muted loop playsinline controls preload="none" aria-label="Made-up folders as bubbles over a desktop, with lines drawing out to each match during a search"></video>
+      <div class="two"><ul><li>Click a bubble to go in.</li><li>Just start typing to search. Lines draw out to everything that matches.</li><li>Double-click a file and it opens and gets out of the way.</li></ul>
+      <p class="note">Linux with Wayland only, and I've only tried it on Hyprland.</p></div>
+      <p class="get"><a href="https://github.com/tesmakerco/radial-file">radial-file on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="tvs" id="for-your-tv">
+    <div class="wide two"><h2>For your TV</h2>
+    <p>Two things for Android TV and Google TV. I've only tried them on mine.</p></div>
+  </section>
+
   <section class="still" id="stillness">
     <div class="wide">
       <div class="two"><h2>Stillness</h2>
@@ -91,8 +121,7 @@
       <div class="stage"><video id="scene" src="vid/still-sea.mp4" poster="img/still-sea.jpg" muted loop playsinline preload="none" aria-label="Sunset sea"></video><button id="sound" aria-pressed="false">Turn the sound on</button></div>
       <div class="thumbs" role="group" aria-label="Choose a scene"><button data-scene="sea" aria-pressed="true"><img src="img/still-sea.jpg" alt="" loading="lazy" width="1280" height="720"><span>Sunset sea</span></button><button data-scene="aurora" aria-pressed="false"><img src="img/still-aurora.jpg" alt="" loading="lazy" width="1280" height="720"><span>Northern lights</span></button><button data-scene="fire" aria-pressed="false"><img src="img/still-fire.jpg" alt="" loading="lazy" width="1280" height="720"><span>Fireplace</span></button><button data-scene="dawn" aria-pressed="false"><img src="img/still-dawn.jpg" alt="" loading="lazy" width="1280" height="720"><span>Misty mountains</span></button><button data-scene="deep" aria-pressed="false"><img src="img/still-deep.jpg" alt="" loading="lazy" width="1280" height="720"><span>Under the sea</span></button><button data-scene="glow" aria-pressed="false"><img src="img/still-glow.jpg" alt="" loading="lazy" width="1280" height="720"><span>Golden light</span></button><button data-scene="silk" aria-pressed="false"><img src="img/still-silk.jpg" alt="" loading="lazy" width="1280" height="720"><span>Flowing colour</span></button><button data-scene="breath" aria-pressed="false"><img src="img/still-breath.jpg" alt="" loading="lazy" width="1280" height="720"><span>Breathing light</span></button></div>
       <div class="two"><p>Eight scenes, thirteen sounds, mix them however you want. There's one for waking up and one for bedtime too.</p>
-      <div><p>It can't go online. No account.</p>
-      <p class="note">For Android TV and Google TV. I've only tried it on mine.</p></div></div>
+      <p>It can't go online. No account.</p></div>
       <p class="get"><a href="https://github.com/tesmakerco/stillness">Stillness on GitHub</a></p>
       <p class="note small">The fireplace is by <a href="https://commons.wikimedia.org/wiki/File:Fantastic-fireplace-fire-chimney-hearth-_background_-_texture_-_motion_graphics_-_free_video_library.webm">free video library</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, trimmed, recoloured and looped.</p>
     </div>
@@ -122,13 +151,47 @@
         <li><b>Lights</b>Control your lights through Home Assistant, from a 3D model of a house. You can draw your own.</li>
         <li><b>Or none of that</b>Every part is optional. Just the clock and the sky is fine too.</li>
       </ul>
-      <p class="note">For Android TV and Google TV. I've only tried it on mine.</p>
       <p class="get"><a href="https://github.com/tesmakerco/cleanyourtv">TV home screen on GitHub</a></p>
+    </div>
+  </section>
+
+  <section class="made" id="made-on">
+    <div class="wide">
+      <div class="two"><h2>What I made it on</h2>
+      <p>Most of this was made on a tablet. In case you were wondering. The desktop is my own setup, inspired by <a href="https://omarchy.org">Omarchy</a>.</p></div>
+      <div class="specs">
+        <div><h3>The tablet</h3><dl>
+          <div><dt>Model</dt><dd><a href="https://rog.asus.com/laptops/rog-flow/rog-flow-z13-2025/">ASUS ROG Flow Z13</a></dd></div>
+          <div><dt>Processor</dt><dd>AMD Ryzen AI Max+ 395, 16 cores</dd></div>
+          <div><dt>Graphics</dt><dd>Radeon 8060S, built in</dd></div>
+          <div><dt>Memory</dt><dd>128 GB, shared with the graphics</dd></div>
+          <div><dt>Screen</dt><dd>2560 × 1600 touchscreen, up to 180 Hz</dd></div>
+          <div><dt>Fans and lights</dt><dd><a href="https://github.com/dahui/z13ctl">z13ctl</a></dd></div>
+        </dl></div>
+        <div><h3>The software</h3><dl>
+          <div><dt>Linux</dt><dd><a href="https://cachyos.org">CachyOS</a>, with its own kernel</dd></div>
+          <div><dt>Window manager</dt><dd><a href="https://hypr.land">Hyprland</a></dd></div>
+          <div><dt>Bar, menu and lock screen</dt><dd><a href="https://omarchy.org">Omarchy</a>'s, some of them changed, running on <a href="https://quickshell.org">Quickshell</a></dd></div>
+          <div><dt>Terminal</dt><dd><a href="https://alacritty.org">Alacritty</a>, <a href="https://fishshell.com">fish</a> and <a href="https://herdr.dev">Herdr</a></dd></div>
+          <div><dt>Font</dt><dd><a href="https://www.jetbrains.com/lp/mono/">JetBrains Mono</a></dd></div>
+          <div><dt>Typing by voice</dt><dd><a href="https://voxtype.io">Voxtype</a></dd></div>
+        </dl></div>
+        <div><h3>Touch</h3><dl>
+          <div><dt>Keyboard</dt><dd><a href="https://github.com/ryanrhughes/omarchy-osk">omarchy-osk</a> by Ryan Hughes, on the screen</dd></div>
+          <div><dt>Three fingers</dt><dd>Up for full screen, down to close, sideways to change workspace</dd></div>
+          <div><dt>Hold one finger</dt><dd>Right click</dd></div>
+          <div><dt>Apps</dt><dd>A drawer with big buttons</dd></div>
+        </dl></div>
+      </div>
+      <p class="note">The setup itself isn't shared yet.</p>
     </div>
   </section>
 </main>
 
 <footer>
+  <div id="support"><h2>Support me</h2>
+  <p>You don't have to. But if you like this stuff and want to help me make more of it, there's a Patreon.</p>
+  <a class="mail" href="https://www.patreon.com/c/tesmakerco">Patreon</a></div>
   <div id="hello"><h2>Get in touch</h2>
   <p>If something breaks, you made one of these better, or you just want to get in touch:</p>
   <a class="mail" href="mailto:hello@tesmakerco.com">hello@tesmakerco.com</a></div>
@@ -136,9 +199,10 @@
     <a href="https://github.com/tesmakerco">GitHub</a>
     <a href="https://www.youtube.com/@tesmakerco">YouTube</a>
     <a href="https://www.instagram.com/tesmakerco/">Instagram</a>
+    <a href="https://www.tiktok.com/@tesmakerco">TikTok</a>
     <a href="https://x.com/tesmakerco">X</a>
   </div>
-  <p class="note mit">The code is MIT licensed, so go for it.</p>
+  <p class="note mit">The code is MIT licensed, except Wormiero, so go for it.</p>
 </footer>
 <script src="site.js"></script>
 <script src="sky.js"></script>
